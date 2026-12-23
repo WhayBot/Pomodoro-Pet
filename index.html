@@ -5,15 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pomodoro-Pet</title>
-    <link rel=stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div id="mode-buttons">
+        <button id="mode-focus" class="mode-btn active">Fokus (25m)</button>
+        <button id="mode-break" class="mode-btn">Istirahat (5m)</button>
+        <button id="mode-demo" class="mode-btn">Demo (10D)</button>
+    </div>
+
     <div id="pet">🥚</div>
-    <p id="pet-status">Telur • 0 XP</P>
+    <p id="pet-status">Telur • 0 XP</p>
     <p id="message">Ready!</p>
 
-    <h1 id="timer">00:10</h1>
+    <h1 id="timer">25:00</h1>
     <button id="start">Mulai Fokus</button>
     <button id="cancel" disabled>Batal</button>
 
