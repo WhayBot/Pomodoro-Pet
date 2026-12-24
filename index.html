@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pomodoro-Pet</title>
+    <title>PomoPet</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,14 +15,40 @@
         <button id="mode-demo" class="mode-btn">Demo (10D)</button>
     </div>
 
+    <div id="pet-name-box">
+        <input type="text" id="pet-name-input" placeholder="Nama pet..." maxlength="15">
+        <button id="save-name">Simpan Nama</button>
+    </div>
+
     <div id="pet">🥚</div>
     <p id="pet-status">Telur • 0 XP</p>
+
+    <div id="xp-bar-container"
+        style="width: 240px; height: 14px; background: #ddd; border-radius: 7px; overflow: hidden; margin: 8px 0;">
+        <div id="xp-bar-fill" style="width: 0%; height: 100%; background: #4caf50; transition: width 0.3s;"></div>
+    </div>
+    <p id="xp-next-text">20 XP lagi menuju Bayi</p>
+
     <p id="message">Ready!</p>
 
     <h1 id="timer">25:00</h1>
-    <button id="start">Mulai Fokus</button>
-    <button id="cancel" disabled>Batal</button>
+    <div>
+        <button id="start">Mulai Fokus</button>
+        <button id="cancel" disabled>Batal</button>
+    </div>
 
+    <div id="stats">
+        <p id="stat-sessions">Total Sesi: 0</p>
+        <p id="stat-streak">Streak: 0 hari</p>
+    </div>
+
+    <div id="settings-buttons">
+        <button id="toggle-sound">Suara: ON</button>
+        <button id="reset-progress">Reset Progres</button>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="audio.js"></script>
     <script src="script.js"></script>
 </body>
 
