@@ -18,9 +18,9 @@ function renderShop(state, callbacks) {
 
     coinEl.textContent = `Koin: ${state.coins}`;
     foodEl.textContent = `Makanan: ${state.food}`;
-    hungerBar.style.width = `${state.mood}%`;
+    hungerBar.style.width = `${state.hunger}%`;
     moodBar.style.width = `${state.mood}%`;
-    hungerText.textContent = `Lapas: ${state.hunger}/100`;
+    hungerText.textContent = `Lapar: ${state.hunger}/100`;
     moodText.textContent = `Mood: ${state.mood}/100`;
 
     const equippedObj = SHOP_ITEMS.find(i => i.id === state.equippedAccessory);
@@ -41,7 +41,7 @@ function renderShop(state, callbacks) {
         const btn = document.createElement("button");
 
         if (item.tipe === "food") {
-            btn.textContent = `Beli (${item.harga}) Koin`;
+            btn.textContent = `Beli (${item.harga} Koin)`;
             btn.onclick = () => {
                 if (state.coins < item.harga) return callbacks.setMessage("Koin belum cukup!");
                 state.coins -= item.harga;

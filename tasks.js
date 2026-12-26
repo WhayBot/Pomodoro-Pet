@@ -44,7 +44,7 @@ function renderTasks(state, callbacks) {
     });
 }
 
-function addTask(state, modeLabel, callbacks) {
+function addTask(state, text, callbacks) {
     const bersih = text.trim();
     if (!bersih) return;
     state.tasks.push({ text: bersih, done: false, rewarded: false });

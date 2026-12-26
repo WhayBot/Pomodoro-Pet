@@ -9,10 +9,12 @@
 </head>
 
 <body>
+    <h1>Pomodoro-Pet</h1>
+
     <div id="mode-buttons">
         <button id="mode-focus" class="mode-btn active">Fokus (25m)</button>
         <button id="mode-break" class="mode-btn">Istirahat (5m)</button>
-        <button id="mode-demo" class="mode-btn">Demo (10D)</button>
+        <button id="mode-demo" class="mode-btn">Demo (10d)</button>
     </div>
 
     <div id="pet-name-box">
@@ -20,35 +22,87 @@
         <button id="save-name">Simpan Nama</button>
     </div>
 
-    <div id="pet">🥚</div>
-    <p id="pet-status">Telur • 0 XP</p>
+    <div id="pet-display">
+        <span id="pet">🥚</span>
+        <span id="pet-accessory"></span>
+    </div>
+    <p id="pet-status">Si Telur (Telur) • 0 XP</p>
 
     <div id="xp-bar-container"
-        style="width: 240px; height: 14px; background: #ddd; border-radius: 7px; overflow: hidden; margin: 8px 0;">
+        style="width: 240px; height: 14px; background: #ddd; border-radius: 7px; overflow: hidden; margin: 6px 0;">
         <div id="xp-bar-fill" style="width: 0%; height: 100%; background: #4caf50; transition: width 0.3s;"></div>
     </div>
     <p id="xp-next-text">20 XP lagi menuju Bayi</p>
 
+    <div id="pet-needs">
+        <p id="hunger-text">Lapar: 80/100</p>
+        <div style="width: 200px; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden;">
+            <div id="hunger-bar-fill" style="width: 80%; height: 100%; background: #ff9800;"></div>
+        </div>
+        <p id="mood-text">Mood: 80/100</p>
+        <div style="width: 200px; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden;">
+            <div id="mood-bar-fill" style="width: 80%; height: 100%; background: #2196f3;"></div>
+        </div>
+        <button id="feed-pet">Beri Makan 🌽</button>
+        <span id="food-count">Makanan: 1</span>
+    </div>
+
     <p id="message">Ready!</p>
 
-    <h1 id="timer">25:00</h1>
+    <h2 id="timer">25:00</h2>
     <div>
         <button id="start">Mulai Fokus</button>
         <button id="cancel" disabled>Batal</button>
     </div>
 
     <div id="stats">
-        <p id="stat-sessions">Total Sesi: 0</p>
+        <p id="stat-sessions">Total Sesi: 0 (Hari ini: 0)</p>
         <p id="stat-streak">Streak: 0 hari</p>
+        <p id="coin-count">Koin: 0</p>
     </div>
 
     <div id="settings-buttons">
         <button id="toggle-sound">Suara: ON</button>
+        <label>
+            <input type="checkbox" id="strict-mode"> Mode Fokus Ketat (Anti pindah tab)
+        </label>
         <button id="reset-progress">Reset Progres</button>
     </div>
 
+    <hr>
+
+    <section id="shop-section">
+        <h3>Toko Aksesori & Makanan</h3>
+        <ul id="shop-list"></ul>
+    </section>
+
+    <section id="quests-section">
+        <h3>Misi Harian</h3>
+        <ul id="quest-list"></ul>
+    </section>
+
+    <section id="badges-section">
+        <h3>Achievement / Badge</h3>
+        <ul id="badge-list"></ul>
+    </section>
+
+    <section id="tasks-section">
+        <h3>Daftar Tugas (+5 XP per selesai)</h3>
+        <input type="text" id="task-input" placeholder="Tulis target belajar...">
+        <button id="add-task">Tambah</button>
+        <ul id="task-list"></ul>
+    </section>
+
+    <section id="history-section">
+        <h3>Riwayat Belajar</h3>
+        <ul id="history-list"></ul>
+    </section>
+
     <script src="storage.js"></script>
     <script src="audio.js"></script>
+    <script src="shop.js"></script>
+    <script src="tasks.js"></script>
+    <script src="quest.js"></script>
     <script src="script.js"></script>
 </body>
 

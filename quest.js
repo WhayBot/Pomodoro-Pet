@@ -28,7 +28,7 @@ const BADGES = [
 
 function checkAndUnlockBadges(state) {
     let baru = [];
-    BADGESS.forEach(badge => {
+    BADGES.forEach(badge => {
         if (!state.unlockedBadges.includes(badge.id) && badge.cek(state)) {
             state.unlockedBadges.push(badge.id);
             baru.push(badge.nama);
