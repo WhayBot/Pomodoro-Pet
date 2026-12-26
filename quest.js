@@ -1,79 +1,78 @@
 const DAILY_QUESTS = [
     {
-        id: "q-1-sesi",
-        judul: "Selesaikan 1 sesi fokus hari ini",
+        id: "q1",
+        judul: "Complete 1 focus session today",
         rewardKoin: 15,
-        cek: (s) => s.todaySessions >= 1
+        cek: (s) => s.todaySessions >= 1,
     },
     {
-        id: "q-3-sesi",
-        judul: "Selesaikan 3 sesi fokus hari ini",
+        id: "q2",
+        judul: "Complete 2 focus sessions today",
+        rewardKoin: 20,
+        cek: (s) => s.todaySessions >= 2,
+    },
+    {
+        id: "q3",
+        judul: "Complete 3 focus sessions today",
         rewardKoin: 30,
-        cek: (s) => s.todaySessions >= 3
+        cek: (s) => s.todaySessions >= 3,
     },
     {
-        id: "q-no-cancel",
-        judul: "Selesaikan 2 sesi tanpa batal hari ini",
+        id: "feed",
+        judul: "Feed your ped once today",
+        rewardKoin: 10,
+        cek: (s) => s.todayFed >= 1,
+    },
+    {
+        id: "nocancel",
+        judul: "Complete 2 sessions without cancelling",
         rewardKoin: 25,
-        cek: (s) => s.todaySessions >= 2 && s.todayCancels === 0
-    }
+        cek: (s) => s.todaySessions >= 2 && s.todayCancels === 0,
+    },
+    {
+        id: "q5",
+        judul: "Complete 5 focus sessions today",
+        rewardKoin: 50,
+        cek: (s) => s.todaySessio >= 5,
+    },
 ];
 
 const BADGES = [
-    { id: "b-first", nama: "Pemula Rajin (1 Sesi)", cek: (s) => s.totalSesi >= 1 },
-    { id: "b-fed5", nama: "Majikan Teladan (Beri makan 5x)", cek: (s) => s.totalFed >= 5 },
-    { id: "b-streak7", nama: "Pejuang Streak (7 Hari)", cek: (s) => s.streak >= 7 },
-    { id: "b-king", nama: "Penguasa Kandang (RajaYam)", cek: (s) => s.xp >= 100 }
+    {
+        id: "b-first",
+        nama: "First Step (1 session)",
+        img: "assets/icon/ladder.png",
+        cek: (s) => s.totalSesi >= 1,
+    },
+    {
+        id: "b-fed5",
+        nama: "Caretaker (Feed 5 times)",
+        img: "assets/icons/heart.png",
+        cek: (s) => s.totalFed >= 5,
+    },
+    {
+        id: "b-streak7",
+        nama: "On Fire (7-day streak)",
+        img: "assets/icon/brain.png",
+        cek: (s) => s.streak >= 7,
+    },
+    {
+        id: "b-king",
+        nama: "Coop king (King Chicken)",
+        img: "assets/icons/king.png",
+        cek: (s) => s.xp >= 210,
+    },
 ];
 
 function checkAndUnlockBadges(state) {
-    let baru = [];
-    BADGES.forEach(badge => {
+    const baru = [];
+    const today = getLocalDateKey();
+    BADGES.forEach((badge) => {
         if (!state.unlockedBadges.includes(badge.id) && badge.cek(state)) {
             state.unlockedBadges.push(badge.id);
+            state.badgeDates[badge.id] = today;
             baru.push(badge.nama);
         }
     });
     return baru;
-}
-
-function renderQuestsAndBadges(state, callbacks) {
-    const questList = document.getElementById("quest-list");
-    const badgeList = document.getElementById("badge-list");
-
-    questList.innerHTML = "";
-    DAILY_QUESTS.forEach(q => {
-        const li = document.createElement("li");
-        const selesai = q.cek(state);
-        const sudahKlaim = state.claimedQuests.includes(q.id);
-
-        li.textContent = `${q.judul} (+${q.rewardKoin} Koin) `;
-
-        const btn = document.createElement("button");
-        if (sudahKlaim) {
-            btn.textContent = "Diklaim";
-            btn.disabled = true;
-        } else if (selesai) {
-            btn.textContent = "Klaim!";
-            btn.onclick = () => {
-                state.claimedQuests.push(q.id);
-                state.coins += q.rewardKoin;
-                callbacks.onChange(`Misi diklaim! +${q.rewardKoin} Koin.`);
-            };
-        } else {
-            btn.textContent = "Belum selesai";
-            btn.disabled = true;
-        }
-
-        li.appendChild(btn);
-        questList.appendChild(li);
-    });
-
-    badgeList.innerHTML = "";
-    BADGES.forEach(b => {
-        const li = document.createElement("li");
-        const terbuka = state.unlockedBadges.includes(b.id);
-        li.textContent = `${terbuka ? "🏅" : "🔒"} ${b.nama}`;
-        badgeList.appendChild(li);
-    });
-}
+} 

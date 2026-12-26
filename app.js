@@ -109,5 +109,8 @@ const VIEWS = {
             ) +
             at(1110, mode === "focus" ? "" : MODES[mode][0].toUpperCase(), "font-size:30px")
         );
+    },
+    streak() {
+
     }
 }
