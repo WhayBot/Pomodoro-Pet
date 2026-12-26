@@ -19,17 +19,36 @@ const messageEl = document.getElementById('message');
 
 const petNameInput = document.getElementById('pet-name-input');
 const saveNameBtn = document.getElementById('save-name');
+const feedPetBtn = document.getElementById('feed-pet');
 const xpBarFill = document.getElementById('xp-bar-fill');
 const xpNextText = document.getElementById('xp-next-text');
 const statsSessionsEl = document.getElementById('stat-sessions');
 const statStreakEl = document.getElementById('stat-streak');
 const toggleSoundBtn = document.getElementById('toggle-sound');
+const strictModeCheckbox = document.getElementById('strict-mode');
 const resetProgressBtn = document.getElementById('reset-progress');
+
+const taskInput = document.getElementById('task-input');
+const addTaskBtn = document.getElementById('add-task');
 
 const modeButtons = {
     focus: document.getElementById('mode-focus'),
     break: document.getElementById('mode-break'),
     demo: document.getElementById('mode-demo')
+};
+
+const callbacks = {
+    setMessage: (msg) => { messageEl.textContent = msg; },
+    onchange: (msg) => {
+        const badgeBaru = checkAndUnlockBadges(state);
+        saveData(state);
+        renderAll();
+        if (badgeBaru.length > 0) {
+            messageEl.textContent = `${msg} | Badge baru: ${badgeBaru.join(", ")}!`;
+        } else if (msg) {
+            messageEl.textContent = msg;
+        }
+    }
 };
 
 function formatWaktu(detik) {
@@ -64,6 +83,16 @@ function updateStats() {
     statsSessionsEl.textContent = `Total Sesi: ${state.totalSesi}`;
     statStreakEl.textContent = `Streak: ${state.streak} hari`;
     toggleSoundBtn.textContent = state.soundEnabled ? "Suara: ON" : "Suara: OFF";
+    strictModeCheckbox.checked = state.strictMode;
+}
+
+function renderAll() {
+    updatePet();
+    updateStats();
+    renderShop(state, callbacks);
+    renderTasks(state, callbacks);
+    renderHistory(state);
+    renderQuestsAndBadges(state, callbacks);
 }
 
 function updateStreak() {
@@ -74,11 +103,7 @@ function updateStreak() {
     kemarinDate.setDate(kemarinDate.getDate() - 1);
     const kemarin = kemarinDate.toISOString().split("T")[0];
 
-    if (state.lastStudyDate == kemarin) {
-        state.streak += 1;
-    } else {
-        state.streak = 1;
-    }
+    state.streak = state.lastStudyDate === kemarin ? state.streak + 1 : 1;
     state.lastStudyDate = hariIni;
 }
 
@@ -110,34 +135,46 @@ saveNameBtn.onclick = () => {
     const inputBersih = petNameInput.value.trim();
     if (inputBersih) {
         state.namaPet = inputBersih;
-        saveData(state);
-        updatePet();
         petNameInput.value = "";
         messageEl.textContent = `Nama diganti jadi ${state.namaPet}!`;
     }
 };
 
+feedPetBtn.onclick = () => beriMakanPet(state, callbacks);
+
+addTaskBtn.onclick = () => {
+    addTaskBtn(state, taskInput.value, callbacks);
+    taskInput.value = "";
+};
+
 toggleSoundBtn.onclick = () => {
     state.soundEnabled = !state.soundEnabled;
-    saveData(state);
-    updateStats();
     if (state.soundEnabled) mainkanSuaraDing(true);
+    callbacks.onChange(state.soundEnabled ? "Suara diaktifkan." : "Suara dimatikan.");
+};
+
+strictModeCheckbox.onchange = () => {
+    state.strictMode = strictModeCheckbox.checked;
+    callbacks.onChange(state.strictMode ? "Mode Fokus Ketat aktif!" : "Mode Fokus Ketat mati.");
 };
 
 resetProgressBtn.onclick = () => {
-    const yakin = confirm("Yakin mau reset XP, nama pet, total sesi, dan streak?");
-    if (!yakin) return;
-    state.xp = 0;
-    state.namaPet = "Si Telur";
-    state.totalSesi = 0;
-    state.streak = 0;
-    state.lastStudyDate = "";
+    if (!confirm("Yakin mau reset semua progres (XP, Koin, Item, Tugas, Riwayat)?")) return;
+    state = getDefaultState();
     saveData(state);
-    updatePet();
-    updateStats();
     resetTimer();
-    messageEl.textContent = "Progres direset. Mulai dari Telur lagi!";
-}
+    renderAll();
+    messageEl.textContent = "Semua progres direset. Mulai dari Telur lagi!";
+};
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && intervalId !== null && state.strictMode && modes[currentMode].dapatXp) {
+        state.mood = Math.max(0, state.mood - 5);
+        saveData(state);
+        messageEl.textContent = "Jangan pindah tab dulu ya! Mood pet jadi turun nih.";
+        updatePet();
+    }
+});
 
 tombolStart.onclick = () => {
     tombolStart.disabled = true;
@@ -151,16 +188,21 @@ tombolStart.onclick = () => {
 
         if (sisa <= 0) {
             mainkanSuaraDing(state.soundEnabled);
-            if (modes[currentMode].dapatXp) {
+            const modeObj = modes[currentMode];
+            addHistory(state, modeObj.nama, modeObj.durasi);
+
+            if (modeObj.dapatXp) {
                 state.xp += 10;
+                state.coins += 10;
+                state.food += 1;
                 state.totalSesi += 1;
+                state.totalSessions += 1;
+                state.hunger = Math.max(0, state.hunger - 10);
+                state.mood = Math.min(100, state.mood + 10);
                 updateStreak();
-                saveData(state);
-                updatePet();
-                updateStats();
-                messageEl.textContent = "Sesi selesai! +10 XP!!";
+                callbacks.onChange("Sesi selesai! +10 XP, +10 KoinMakanan!, +1 Makanan!");
             } else {
-                messageEl.textContent = "Istirahat selesai! Siap fokus lagi?";
+                callbacks.onChange("Istirahat selesai! Siap fokus lagi?");
             }
             resetTimer();
         }
@@ -171,15 +213,17 @@ tombolBatal.onclick = () => {
     const modeSaatIni = currentMode;
     resetTimer();
     if (modes[modeSaatIni].dapatXp) {
+        state.mood = Math.max(0, state.mood - 15);
+        state.todayCancels += 1;
+        saveData(state);
+        renderAll();
         petEl.textContent = "😒";
-        messageEl.textContent = "Yah, kok dibatalin sih";
+        messageEl.textContent = "Yah, kok dibatalin sih. Mood pet turun!";
     } else {
         messageEl.textContent = "Istirahat dibatalkan.";
     }
 };
 
-petNameInput.value = "";
 timerEl.textContent = formatWaktu(sisa);
-updatePet();
-updateStats();
+renderAll();
 //awikwok bgt luwh banhj skor TKA hanyalah angkat
