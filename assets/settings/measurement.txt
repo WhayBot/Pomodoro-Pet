@@ -1,0 +1,9 @@
+Settings 351x351
+Input Box 689x102
+Save, Yes 195x102
+ON, SYS, OFF 290x192
+Email Box 912x102
+
+PENGATURAN [Bold, 64, Plus Jakarta Sans]
+GANTI NAMA, Etc. [Bold, 36, Plus Jakarta Sans]
+

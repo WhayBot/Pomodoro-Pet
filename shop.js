@@ -6,7 +6,7 @@ const SHOP_ITEMS = [
         harga: 10,
         tipe: "food",
         isi: 25,
-        icon: "corn"
+        icon: "corn",
     },
     {
         id: "food-premium",
@@ -33,14 +33,7 @@ const SHOP_ITEMS = [
         code: "g",
         icon: "glasses",
     },
-    {
-        id: "acc-syal",
-        nama: "Red Scarf",
-        harga: 20,
-        tipe: "accessory",
-        code: "s",
-        icon: "scarf"
-    },
+    { id: "acc-syal", nama: "Red Scarf", harga: 20, tipe: "accessory", code: "s", icon: "scarf" },
     {
         id: "boost-xp",
         nama: "2x XP",

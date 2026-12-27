@@ -1,6 +1,6 @@
 const STORAGE_KEY = "pomodoroPetStateV2";
 
-function getLocalDataKey(date = new Date()) {
+function getLocalDateKey(date = new Date()) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
@@ -23,9 +23,9 @@ function getDefaultState() {
         ownedItems: [],
         equippedAccessory: "",
         equippedTheme: "",
-        themeMode: "light",
+        themeMode: "light", // "light" | "system" | "dark"
 
-        todayDate: getLocalDataKey(),
+        todayDate: getLocalDateKey(),
         todaySessions: 0,
         todayCancels: 0,
         totalFed: 0,
@@ -35,17 +35,17 @@ function getDefaultState() {
         badgeDates: {},
 
         tasks: [],
-        tasksHistory: [],
+        taskHistory: [],
         history: [],
 
-        strictMode: false
+        strictMode: false,
     };
 }
 
 function ensureTodayState(state) {
-    const hariIni = getLocalDataKey();
+    const hariIni = getLocalDateKey();
     if (state.todayDate !== hariIni) {
-        state.todayDate !== hariIni;
+        state.todayDate = hariIni;
         state.todaySessions = 0;
         state.todayCancels = 0;
         state.claimedQuests = [];
@@ -70,15 +70,14 @@ function loadData() {
         merged.claimedQuests = Array.isArray(merged.claimedQuests) ? merged.claimedQuests : [];
         merged.unlockedBadges = Array.isArray(merged.unlockedBadges) ? merged.unlockedBadges : [];
         merged.tasks = Array.isArray(merged.tasks) ? merged.tasks : [];
-        merged.tasksHistory = Array.isArray(merged.tasksHistory) ? merged.tasksHistory : [];
+        merged.taskHistory = Array.isArray(merged.taskHistory) ? merged.taskHistory : [];
         merged.history = Array.isArray(merged.history) ? merged.history : [];
         merged.badgeDates =
-            merged.badgeDates && typeof merged.badgeDates === "object" ? merged.badgeDates : [];
+            merged.badgeDates && typeof merged.badgeDates === "object" ? merged.badgeDates : {};
 
         return ensureTodayState(merged);
     } catch {
         return getDefaultState();
-
     }
 }
 

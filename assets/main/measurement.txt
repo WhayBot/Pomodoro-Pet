@@ -1,0 +1,10 @@
+Pet-placeholder 696x696
+Stop 133.01x284
+Sound 133.01x284
+Start 340.78x208.86
+XP-Bar 590x67
+
+SI TELUR [Bold, 128, Plus Jakarta Sans]
+25:00 [Regular, 128, Passion One]
+5 [Bold, 48, Plus Jakarta Sans]
+20 [Bold, 48, Plus Jakarta Sans]

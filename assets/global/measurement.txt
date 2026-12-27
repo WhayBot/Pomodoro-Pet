@@ -1,0 +1,7 @@
+Coin 256x125
+Food 270x125
+Background 1080x1920
+Shop 144x144
+Tasks 144x144
+Settings 144x144
+

@@ -1,0 +1,13 @@
+TaskHistory 376x371
+Quest Box 703x162
+Reward Box 162x162
+Sort Capsule 177x49
+Koin 88x88
+
+RIWAYAT TUGAS [Bold, 64, Plus Jakarta Sans]
+Lorem Ipsum [Bold, 24, Plus Jakarta Sans]
+Date [Bold, 28, Plus Jakarta Sans]
+TUGAS XX [Bold, 36, Plus Jakarta Sans]
+SORT BY [Bold, 24, Plus Jakarta Sans]
++15 [Bold, 28, Plus Jakarta Sans]
+

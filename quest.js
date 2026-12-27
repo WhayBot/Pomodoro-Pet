@@ -17,12 +17,7 @@ const DAILY_QUESTS = [
         rewardKoin: 30,
         cek: (s) => s.todaySessions >= 3,
     },
-    {
-        id: "feed",
-        judul: "Feed your ped once today",
-        rewardKoin: 10,
-        cek: (s) => s.todayFed >= 1,
-    },
+    { id: "feed", judul: "Feed your pet once today", rewardKoin: 10, cek: (s) => s.todayFed >= 1 },
     {
         id: "nocancel",
         judul: "Complete 2 sessions without cancelling",
@@ -33,7 +28,7 @@ const DAILY_QUESTS = [
         id: "q5",
         judul: "Complete 5 focus sessions today",
         rewardKoin: 50,
-        cek: (s) => s.todaySessio >= 5,
+        cek: (s) => s.todaySessions >= 5,
     },
 ];
 
@@ -41,7 +36,7 @@ const BADGES = [
     {
         id: "b-first",
         nama: "First Step (1 session)",
-        img: "assets/icon/ladder.png",
+        img: "assets/icons/ladder.png",
         cek: (s) => s.totalSesi >= 1,
     },
     {
@@ -53,12 +48,12 @@ const BADGES = [
     {
         id: "b-streak7",
         nama: "On Fire (7-day streak)",
-        img: "assets/icon/brain.png",
+        img: "assets/icons/brain.png",
         cek: (s) => s.streak >= 7,
     },
     {
         id: "b-king",
-        nama: "Coop king (King Chicken)",
+        nama: "Coop King (King Chicken)",
         img: "assets/icons/king.png",
         cek: (s) => s.xp >= 210,
     },
@@ -75,4 +70,4 @@ function checkAndUnlockBadges(state) {
         }
     });
     return baru;
-} 
+}

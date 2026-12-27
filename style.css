@@ -1,0 +1,337 @@
+@font-face {
+    font-family: Jakarta;
+    src: url(assets/global/font/PlusJakartaSans-Bold.ttf);
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: Passion;
+    src: url(assets/main/font/PassionOne-Regular.ttf);
+}
+
+@font-face {
+    font-family: Passero;
+    src: url(assets/streak/font/PasseroOne-Regular.ttf);
+}
+
+@font-face {
+    font-family: Quantico;
+    src: url(assets/achievement/font/Quantico-Bold.ttf);
+    font-weight: 700;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #d9d9d9;
+    overflow: hidden;
+    font-family: Jakarta, sans-serif;
+    font-weight: 700;
+    color: #000;
+}
+
+body.theme-gelap {
+    background: #1e1f3a;
+    color: #fff;
+}
+
+#app {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 1080px;
+    height: 1920px;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+img {
+    display: block;
+    object-fit: contain;
+    -webkit-user-drag: none;
+}
+
+.pill {
+    position: absolute;
+    top: 100px;
+    width: 270px;
+    height: 125px;
+    font-size: 64px;
+    color: #000;
+}
+
+.pill img {
+    width: 100%;
+    height: 100%;
+}
+
+.pill span {
+    position: absolute;
+    top: 22px;
+    width: 130px;
+    text-align: center;
+}
+
+.coin {
+    left: 65px;
+}
+
+.coin span {
+    left: 122px;
+}
+
+.food {
+    right: 65px;
+}
+
+.food span {
+    left: 20px;
+}
+
+#view {
+    position: absolute;
+    inset: 250px 0 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    text-align: center;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.page {
+    padding-bottom: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 64px;
+    margin-top: 80px;
+}
+
+.hero {
+    width: 351px;
+    height: 351px;
+    margin: 10px 0 90px;
+}
+
+h2 {
+    font-size: 36px;
+}
+
+.abs {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+}
+
+nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    padding: 40px 60px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: linear-gradient(transparent, #d9d9d9 45%);
+    pointer-events: none;
+}
+
+nav button {
+    pointer-events: auto;
+}
+
+nav img {
+    width: 144px;
+    height: 144px;
+}
+
+.theme-gelap nav {
+    background: linear-gradient(transparent, #1e1f3a 45%);
+}
+
+.box {
+    background: #fff;
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 52px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 210px);
+    gap: 56px 126px;
+    margin: 40px 0 80px;
+}
+
+.card {
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 28px;
+}
+
+.card .ico {
+    height: 110px;
+    width: 150px;
+    font-size: 88px;
+    line-height: 110px;
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.price img {
+    width: 45px;
+    height: 45px;
+}
+
+.badge .card {
+    width: 210px;
+}
+
+.badge img.ico {
+    height: 150px;
+}
+
+.badge b {
+    display: block;
+    font: 700 40px Quantico;
+    margin: 14px 0 8px;
+    width: 280px;
+    margin-left: -35px;
+    text-transform: uppercase;
+}
+
+.badge small {
+    font-size: 24px;
+}
+
+.locked {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 703px 162px;
+    gap: 54px;
+    margin: 4px 0 50px;
+}
+
+.row h2,
+.row p {
+    grid-column: 1/-1;
+}
+
+.row p {
+    font-size: 28px;
+}
+
+.text {
+    height: 162px;
+    padding: 20px 45px;
+    font-size: 24px;
+    text-align: left;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.reward {
+    height: 162px;
+    font-size: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.reward img {
+    width: 88px;
+    height: 88px;
+}
+
+.field {
+    display: flex;
+    gap: 30px;
+    margin: 8px 0 62px;
+}
+
+.field input {
+    width: 689px;
+    height: 102px;
+    text-align: center;
+    font-size: 36px;
+}
+
+.btn {
+    width: 195px;
+    height: 102px;
+    font-size: 36px;
+    color: #fff;
+    background: #1ab40b;
+}
+
+.tri {
+    display: flex;
+    gap: 61px;
+    margin: 8px 0 62px;
+}
+
+.tri .btn {
+    width: 263px;
+    background: #9d9d9d;
+}
+
+.tri .on {
+    background: #1ab40b;
+}
+
+#toast {
+    position: absolute;
+    left: 90px;
+    right: 90px;
+    top: 245px;
+    padding: 24px;
+    border-radius: 40px;
+    background: #181818;
+    color: #fff;
+    font-size: 30px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#toast.show {
+    opacity: 0.95;
+}

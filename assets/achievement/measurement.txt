@@ -1,0 +1,10 @@
+Trophy 381x351
+Achievement Box 210x210
+Achievement1 136x114
+Achievement2 115x94
+Achievement3 125x129
+
+PENCAPAIAN [Bold, 64, Plus Jakarta Sans]
+Title [Bold, 48, Quantico]
+Date, Etc. [Bold, 24, Plus Jakarta Sans]
+

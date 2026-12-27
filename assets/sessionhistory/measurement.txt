@@ -1,0 +1,10 @@
+SessionHistory 400x364
+Quest Box 703x162
+Graph 753x385
+
+RIWAYAT SESI [Bold, 64, Plus Jakarta Sans]
+GRAFIK SESI ... [Bold, 36, Plus Jakarta Sans]
+Graph Num [Bold, 36, Plus Jakarta Sans]
+TOTAL SESI, Etc. [Bold, 36, Plus Jakarta Sans]
+Total Ses Number [Bold, 96, Plus Jakarta Sans]
+

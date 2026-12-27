@@ -1,0 +1,10 @@
+Stopwatch 536x582
+Trophy 203x187
+TaskHistory 188x187
+SessionHistory 214x194
+
+3 [Regular, 96, Passero One]
+16, 47 [Regular, 48, Passero One]
+TOTAL SE... [Bold, 40, Plus Jakarta Sans]
+RIW, PENC, RIW [Bold, 36, Plus Jakarta Sans]
+SATU M, SEPANJ [Bold, 30, Plus Jakarta Sans]

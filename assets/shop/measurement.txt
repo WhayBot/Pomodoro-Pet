@@ -1,0 +1,9 @@
+Shop 351x351
+Item Box 210x210
+Ayam 103x103
+Koin 45x45
+
+TOKO [Bold, 64, Plus Jakarta Sans]
+-•- MAKANAN -•-, Etc. [Bold, 36, Plus Jakarta Sans]
+Price [Bold, 28, Plus Jakarta Sans]
+
