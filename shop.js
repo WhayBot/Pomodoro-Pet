@@ -58,7 +58,7 @@ const SHOP_ITEMS = [
         id: "boost-both",
         nama: "2x Both",
         info: "Both x2 · 30m",
-        harga: 50,
+        harga: 75,
         tipe: "boost",
         stat: ["xp", "coin"],
         menit: 30,
@@ -67,4 +67,12 @@ const SHOP_ITEMS = [
 ];
 const boostLeft = (state, k) =>
     Math.max(0, Math.ceil((((state.boost || {})[k] || 0) - Date.now()) / 60000));
+const activeBoost = (state) => {
+    const on = ["xp", "coin"].filter((k) => boostLeft(state, k));
+    if (!on.length) return null;
+    return {
+        nama: on.length > 1 ? "2x Both" : on[0] === "xp" ? "2x XP" : "2x Coins",
+        menit: Math.max(...on.map((k) => boostLeft(state, k))),
+    };
+};
 const multiplier = (state, k) => (boostLeft(state, k) ? 2 : 1);

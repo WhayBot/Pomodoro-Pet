@@ -86,7 +86,7 @@ const VIEWS = {
             ][n][bad ? 1 : 0];
         return (
             at(40, esc(state.namaPet.toUpperCase()), "font-size:128px") +
-            at(140, img(`pet/${pic}${acc ? acc.code : "0"}`, "", "width:840px;height:760px")) +
+            at(130, img(`pet/${pic}${acc ? acc.code : "0"}`, "", "width:840px;height:715px")) +
             at(
                 904,
                 `<div style="display:flex;align-items:center;gap:24px;font-size:48px"><span>${x}</span><div style="width:590px;height:67px;border:4px solid #000;border-radius:40px;background:linear-gradient(90deg,#08b438 ${pct}%,#fff ${pct}%)"></div><span>${next || "MAX"}</span></div>`,
@@ -99,14 +99,13 @@ const VIEWS = {
                 1140,
                 `<div style="display:flex;gap:24px"><button data-act="stop" ${timer ? "" : "disabled style='opacity:.45'"} aria-label="Cancel">${img("main/Stop", "", "width:133px;height:284px")}</button><button data-act="start" aria-label="Start" ${timer ? "disabled style='opacity:.6'" : ""}>${img("main/Start", "", "width:341px;height:284px")}</button><button data-act="mute" aria-label="Sound" style="${state.soundEnabled ? "" : "opacity:.45"}">${img("main/Sound", "", "width:133px;height:284px")}</button></div>`,
             ) +
-            at(
-                875,
-                ["xp", "coin"]
-                    .filter((k) => boostLeft(state, k))
-                    .map((k) => `2x ${k === "xp" ? "XP" : "COINS"}: ${boostLeft(state, k)} MIN`)
-                    .join(" | "),
-                "font-size:28px",
-            ) +
+            (activeBoost(state)
+                ? at(
+                    850,
+                    `${activeBoost(state).nama.toUpperCase()} · ${activeBoost(state).menit} MIN`,
+                    "font-size:28px;line-height:44px;padding:0 24px;border-radius:24px;background:#000;color:#fff",
+                )
+                : "") +
             at(1110, mode === "focus" ? "" : MODES[mode][0].toUpperCase(), "font-size:30px")
         );
     },
@@ -293,7 +292,11 @@ const ACT = {
         }
         if (i.tipe === "food" && state.hunger >= 100) return toast("Your pet is full!");
         if (state.coins < i.harga) return toast("Not enough coins!");
-        if (!confirm(`Buy ${i.nama} for ${i.harga} coins?`)) return;
+        const aktif = i.tipe === "boost" && activeBoost(state);
+        const tanya = aktif
+            ? `${aktif.nama} is still active (${aktif.menit} min left). Cancel it and buy ${i.nama} for ${i.harga} coins? The remaining time is lost, with no refund.`
+            : `Buy ${i.nama} for ${i.harga} coins?`;
+        if (!confirm(tanya)) return;
         state.coins -= i.harga;
         if (i.tipe === "food") {
             state.hunger = Math.min(100, state.hunger + i.isi);
@@ -302,11 +305,9 @@ const ACT = {
             state.todayFed = (state.todayFed || 0) + 1;
             state.grumpy = false;
         } else if (i.tipe === "boost") {
-            state.boost = state.boost || {};
-            i.stat.forEach(
-                (k) =>
-                    (state.boost[k] = Math.max(Date.now(), state.boost[k] || 0) + i.menit * 60000),
-            );
+            // only one booster at a time: replace, never add
+            const sampai = Date.now() + i.menit * 60000;
+            state.boost = Object.fromEntries(i.stat.map((k) => [k, sampai]));
         } else {
             state.ownedItems.push(id);
             state[key] = id;
